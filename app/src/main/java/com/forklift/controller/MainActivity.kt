@@ -480,9 +480,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
                 )
 
                 tvPhoneImu.text = String.format(
-                    "PHONE IMU
-P:%5.1f°  R:%5.1f°
-G:%4.0f°/s A:%4.2fg",
+                    "PHONE IMU\nP:%5.1f°  R:%5.1f°\nG:%4.0f°/s A:%4.2fg",
                     filtPitchDeg, filtRollDeg, phoneGyroZDegS, phoneAccelG
                 )
 
@@ -673,9 +671,7 @@ G:%4.0f°/s A:%4.2fg",
                 barLift.progress = abs(liftPwm).coerceIn(0, 255)
 
                 if (imuOk) {
-                    tvBotImu.text = "FORKLIFT IMU
-P:${botPitch}° R:${botRoll}°
-Y:${botYaw}°/s A:${botAcc}g"
+                    tvBotImu.text = "FORKLIFT IMU\nP:${botPitch}° R:${botRoll}°\nY:${botYaw}°/s A:${botAcc}g"
                     tvBotImu.setTextColor(Color.parseColor("#86EFAC"))
                     botImuActions.visibility = View.VISIBLE
                     btnGyroAssist.text = if (botAssistOn) "ASSIST: ON" else "ASSIST: OFF"
@@ -683,8 +679,7 @@ Y:${botYaw}°/s A:${botAcc}g"
                         if (botAssistOn) R.drawable.btn_mode_active else R.drawable.btn_secondary
                     )
                 } else {
-                    tvBotImu.text = "FORKLIFT IMU: Not wired
-(Phone Gyro works natively)"
+                    tvBotImu.text = "FORKLIFT IMU: Not wired\n(Phone Gyro works natively)"
                     tvBotImu.setTextColor(Color.parseColor("#94A3B8"))
                     botImuActions.visibility = View.GONE
                 }
